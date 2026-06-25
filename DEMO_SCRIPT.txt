@@ -1,0 +1,49 @@
+[0:00 — HOOK]
+Every year, thousands of eligible citizens miss out on life-changing scholarships, subsidies, and welfare benefits because of confusing bureaucracy and scattered information. We built Scheme Finder to bridge this gap, offering a secure and interactive matching assistant that instantly checks eligibility and generates document checklists.
+
+(pause)
+
+[0:20 — WHAT IT IS]
+Scheme Finder is a public concierge agent built on the Google ADK framework. It matches citizens to schemes based on their profile, handles document checklist generation, and respects privacy rules, operating in a highly structured multi-agent workflow.
+
+(pause)
+
+[0:30 — SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see on the screen, this is our project cover banner. Scheme Finder is designed to be secure, multi-agent, and human-in-the-loop, helping users discover schemes with full privacy safety.
+
+(pause)
+
+[0:50 — ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let's walk through the architecture of our agent. 
+The flow begins at the START node, which accepts a user's profile.
+This input is immediately evaluated by the Security Checkpoint node. If any security policies are violated, it routes straight to the Security Event Handler and blocks the request.
+Otherwise, the safe profile is sent to the Orchestrator coordinator agent.
+The Orchestrator agent delegates the matching task to our specialized Scheme Matcher sub-agent. The Scheme Matcher connects to our local MCP Server, utilizing tools to search the scheme database and perform exact eligibility validation.
+Once matching schemes are found, the workflow moves to the Human Verification node. Here, it pauses and yields a RequestInput event, waiting for the user to confirm their details.
+If the user approves, it moves to the Generate Checklist node, where the Checklist Generator sub-agent queries the MCP server again to compile document requirements and step-by-step submission instructions, terminating at the Final Output node.
+
+(pause)
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+Let's see this in action. I will input a student profile from Maharashtra with an income of 150,000 rupees.
+(pause)
+Notice that the system instantly identifies the matching welfare schemes: the State Student Laptop Subsidy and the Post Matric Scholarship Scheme. 
+Right now, the workflow status is WAITING, and it is prompting me in the UI: "Would you like to generate the detailed step-by-step document checklist? Reply 'yes' to proceed, or 'no' to cancel."
+This is the human-in-the-loop verification in action.
+(pause)
+Now I will reply "yes". 
+The workflow immediately resumes, triggers the Checklist Generator sub-agent, and outputs a complete, beautifully structured Markdown list of required documents, including Domicile Certificate of Maharashtra and Income Certificate, along with exact application steps.
+
+(pause)
+
+[3:00 — SECURITY & MCP]
+Under the hood, security is handled on every step. If I input a phone number or email, the Security Checkpoint scrubs it to keep personal details private before the LLM runs. And if a jailbreak attempt is entered, it gets blocked instantly.
+Furthermore, our MCP tools programmatically compare age and income limits against scheme rules, preventing hallucination.
+
+(pause)
+
+[3:30 — IMPACT / CLOSE]
+Scheme Finder makes welfare schemes accessible and clear for students, farmers, senior citizens, and micro-entrepreneurs. It ensures no one is left behind due to complex paperwork, keeping user data safe and secure. Thank you.
