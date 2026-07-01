@@ -17,10 +17,15 @@ from app.config import config
 # ---------------------------------------------------------------------------
 # MCP Toolset Setup
 # ---------------------------------------------------------------------------
+from google.adk.tools.mcp_tool.mcp_session_manager import StdioConnectionParams
+
 mcp_toolset = McpToolset(
-    connection_params=StdioServerParameters(
-        command=sys.executable,
-        args=["-m", "app.mcp_server"]
+    connection_params=StdioConnectionParams(
+        server_params=StdioServerParameters(
+            command=sys.executable,
+            args=["-m", "app.mcp_server"]
+        ),
+        timeout=60.0
     )
 )
 
